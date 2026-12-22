@@ -74,6 +74,11 @@ python3 -m http.server 8000
 # http://localhost:8000
 ```
 
+## Redirecionamentos
+
+`vercel.json` guarda os redirecionamentos. Hoje há um: `/site.html` → `/` (308),
+para os links antigos do período em que o site oficial morava nesse endereço.
+
 ## Publicando
 
 Funciona como site estático em qualquer lugar (GitHub Pages, Vercel, Netlify).
