@@ -458,6 +458,210 @@ footer a:hover{color:var(--terra-soft)}
   .hero{min-height:88svh}
   form{padding:24px}
 }
+
+/* ===== Modal do Curso de Férias (trazido da página de "em breve") ===== */
+/* botão do hero que abre o modal */
+.btn-ferias{
+  font-family:var(--font-body);
+  background:rgba(224,138,102,.18);border-color:rgba(224,138,102,.65);color:#fff;
+}
+.btn-ferias:hover{background:rgba(224,138,102,.34);border-color:var(--terra-soft)}
+.btn-ferias::before{
+  content:"";width:8px;height:8px;border-radius:999px;background:var(--terra-soft);flex:none;
+}
+body.modal-aberto{overflow:hidden}
+
+/* ============ MODAL CURSO DE FÉRIAS ============ */
+.overlay{
+  position:fixed;inset:0;z-index:200;
+  background:rgba(12,26,36,.74);backdrop-filter:blur(5px);
+  display:flex;align-items:center;justify-content:center;
+  padding:20px 16px;
+  opacity:0;visibility:hidden;transition:opacity .28s ease,visibility .28s;
+}
+.overlay.on{opacity:1;visibility:visible}
+
+.modal{
+  position:relative;width:100%;max-width:580px;max-height:92svh;overflow-y:auto;
+  background:var(--cream);color:var(--ink);border-radius:22px;
+  box-shadow:0 40px 90px rgba(0,0,0,.45);
+  transform:translateY(16px) scale(.98);transition:transform .32s cubic-bezier(.22,.61,.36,1);
+  text-align:left;
+}
+.overlay.on .modal{transform:none}
+
+.fechar{
+  position:absolute;top:14px;right:14px;z-index:2;
+  width:38px;height:38px;border-radius:999px;border:1px solid var(--sand);
+  background:#fff;color:var(--ink);cursor:pointer;
+  display:flex;align-items:center;justify-content:center;
+  transition:background .18s ease,color .18s ease;
+}
+.fechar:hover{background:var(--terra);color:#fff;border-color:var(--terra)}
+.fechar:focus-visible{outline:3px solid var(--navy);outline-offset:2px}
+.fechar svg{width:17px;height:17px}
+
+.m-topo{
+  color:#fff;border-radius:22px 22px 0 0;
+  padding:120px 28px 24px;position:relative;overflow:hidden;
+  background:
+    linear-gradient(180deg,rgba(22,48,63,.10) 0%,rgba(22,48,63,.62) 52%,rgba(27,58,80,.94) 100%),
+    url("img/ferias-banner.jpg") center 32%/cover no-repeat;
+}
+.m-topo::after{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(circle at 88% 12%,rgba(224,138,102,.30),transparent 56%);
+}
+.m-topo > *{position:relative;z-index:1}
+.m-marca{
+  font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;font-weight:700;
+  color:var(--terra-soft);margin:0 0 10px;
+}
+.m-topo h2{
+  font-family:var(--font-display);font-weight:400;
+  font-size:clamp(34px,8vw,46px);line-height:1;margin:0 0 14px;color:#fff;
+}
+.m-chips{display:flex;flex-wrap:wrap;gap:9px;align-items:center}
+.chip{
+  display:inline-flex;align-items:center;gap:7px;
+  padding:7px 14px;border-radius:999px;font-size:13px;font-weight:700;
+}
+.chip-desc{background:var(--terra);color:#FFF7F3}
+.chip-data{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.3);color:#fff}
+.chip svg{width:14px;height:14px}
+
+.m-corpo{padding:24px 28px 28px}
+.m-frase{
+  font-family:var(--font-display);font-weight:400;
+  font-size:clamp(26px,6.4vw,33px);line-height:1.08;
+  color:var(--navy-deep);margin:0 0 10px;
+}
+.m-frase em{font-style:normal;color:var(--terra)}
+
+
+/* mosaico de experiências */
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:20px 0 18px}
+.tiles figure{margin:0;position:relative;border-radius:14px;overflow:hidden;aspect-ratio:1/1}
+.tiles img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s ease}
+.tiles figure:hover img{transform:scale(1.06)}
+.tiles figcaption{
+  position:absolute;left:0;right:0;bottom:0;padding:16px 10px 8px;
+  background:linear-gradient(180deg,transparent,rgba(22,48,63,.86));
+  color:#fff;font-size:11.5px;font-weight:600;text-align:center;letter-spacing:.01em;
+}
+
+/* pílulas rápidas */
+.rapidos{list-style:none;display:flex;flex-wrap:wrap;gap:8px;margin:0 0 20px;padding:0}
+.rapidos li{
+  display:inline-flex;align-items:center;gap:7px;
+  background:var(--cream-2);border:1px solid var(--sand);border-radius:999px;
+  padding:8px 13px;font-size:12.3px;font-weight:600;color:var(--navy-deep);
+}
+.rapidos svg{width:14px;height:14px;color:var(--terra);flex:none}
+
+.convite{
+  font-family:var(--font-display);font-weight:400;
+  font-size:clamp(20px,4.6vw,24px);line-height:1.15;
+  color:var(--terra);text-align:center;margin:0 0 16px;
+}
+
+.btn-ferias-ghost{
+  width:100%;display:inline-flex;align-items:center;justify-content:center;gap:9px;
+  margin-top:10px;padding:14px 22px;border-radius:999px;cursor:pointer;
+  background:transparent;border:1.5px solid var(--navy);color:var(--navy-deep);
+  font-family:var(--font-body);font-weight:600;font-size:14.5px;
+  transition:background .18s ease,color .18s ease;
+}
+.btn-ferias-ghost:hover{background:var(--navy);color:#fff}
+.btn-ferias-ghost:focus-visible{outline:3px solid var(--terra);outline-offset:2px}
+
+/* programação detalhada (aparece ao clicar) */
+.detalhes{display:none;margin-top:24px;padding-top:22px;border-top:1px solid var(--sand)}
+.detalhes.on{display:block}
+
+.m-lead{font-size:14.5px;line-height:1.6;color:var(--body-tx);margin:0 0 22px}
+.m-lead strong{color:var(--ink)}
+
+.rotulo{
+  font-size:10.5px;letter-spacing:.17em;text-transform:uppercase;font-weight:700;
+  color:var(--terra);margin:0 0 11px;
+}
+
+.itens{list-style:none;margin:0 0 24px;padding:0;display:flex;flex-direction:column;gap:9px}
+.itens li{display:flex;gap:10px;align-items:flex-start;font-size:13.8px;line-height:1.45;color:var(--ink)}
+.itens svg{width:15px;height:15px;color:var(--terra);flex:none;margin-top:2px}
+
+.grades{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:26px}
+.grade{background:#fff;border:1px solid var(--sand);border-radius:14px;padding:15px 16px}
+.grade h3{
+  font-size:12.5px;font-weight:700;color:var(--navy-deep);margin:0 0 10px;
+  padding-bottom:9px;border-bottom:1px solid var(--sand);
+}
+.grade ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:9px}
+.grade li{font-size:12.8px;line-height:1.35;color:var(--ink)}
+.grade li b{display:block;font-weight:600}
+.grade li span{color:var(--body-tx);font-size:11.8px}
+
+.nota-valores{
+  font-size:12px;color:var(--body-tx);background:var(--cream-2);
+  border:1px dashed var(--sand);border-radius:11px;padding:11px 14px;margin:0 0 22px;
+}
+
+.btn-interesse{
+  width:100%;display:inline-flex;align-items:center;justify-content:center;gap:10px;
+  padding:16px 24px;border-radius:999px;border:0;cursor:pointer;
+  background:var(--terra);color:#FFF7F3;
+  font-family:var(--font-body);font-weight:700;font-size:15.5px;
+  box-shadow:0 14px 30px rgba(192,108,80,.3);
+  transition:transform .18s ease,box-shadow .18s ease;
+}
+.btn-interesse:hover{transform:translateY(-2px);box-shadow:0 18px 38px rgba(192,108,80,.4)}
+.btn-interesse:focus-visible{outline:3px solid var(--navy);outline-offset:2px}
+
+/* formulário */
+.form-wrap{display:none;margin-top:4px}
+.form-wrap.on{display:block}
+.form-intro{font-size:13px;color:var(--body-tx);margin:0 0 16px;line-height:1.5}
+.campo{margin-bottom:14px}
+.campo label{display:block;font-size:12.5px;font-weight:600;color:var(--navy-deep);margin-bottom:6px}
+.campo input{
+  width:100%;padding:13px 15px;border-radius:11px;
+  border:1.5px solid var(--sand);background:#fff;color:var(--ink);
+  font-family:var(--font-body);font-size:14.5px;
+  transition:border-color .18s ease,box-shadow .18s ease;
+}
+.campo input::placeholder{color:#9DB0BD}
+.campo input:focus{outline:0;border-color:var(--navy);box-shadow:0 0 0 3px rgba(47,92,124,.14)}
+.campo.erro input{border-color:#C0392B;box-shadow:0 0 0 3px rgba(192,57,43,.12)}
+.msg-erro{display:none;font-size:11.8px;color:#C0392B;margin-top:5px;font-weight:600}
+.campo.erro .msg-erro{display:block}
+
+.btn-enviar{
+  width:100%;display:inline-flex;align-items:center;justify-content:center;gap:10px;
+  padding:16px 24px;border-radius:999px;border:0;cursor:pointer;margin-top:6px;
+  background:#1FA855;color:#fff;
+  font-family:var(--font-body);font-weight:700;font-size:15.5px;
+  box-shadow:0 14px 30px rgba(31,168,85,.28);
+  transition:transform .18s ease,box-shadow .18s ease;
+}
+.btn-enviar:hover{transform:translateY(-2px);box-shadow:0 18px 38px rgba(31,168,85,.38)}
+.btn-enviar:focus-visible{outline:3px solid var(--navy);outline-offset:2px}
+.btn-enviar svg{width:19px;height:19px}
+.aviso-wa{font-size:11.5px;color:var(--body-tx);text-align:center;margin:11px 0 0;line-height:1.45}
+
+@media(max-width:520px){
+  .grades{grid-template-columns:1fr;gap:12px}
+  .tiles{gap:7px}
+  .tiles figcaption{font-size:10px;padding:14px 4px 7px}
+  .m-topo{padding:96px 20px 20px}
+  .m-corpo{padding:20px 20px 24px}
+  .modal{border-radius:18px}
+  .m-topo{border-radius:18px 18px 0 0}
+}
+@media (prefers-reduced-motion: reduce){
+  .cta-ferias,.btn-interesse,.btn-ferias-ghost,.btn-enviar,.overlay,.modal{transition:none}
+  .tiles img{transition:none}
+}
 </style>
 </head>
 <body>
@@ -491,6 +695,7 @@ footer a:hover{color:var(--terra-soft)}
       </p>
       <div class="hero-cta rv d3">
         <a href="#contato" class="btn btn-primary">Agendar uma visita</a>
+        <button type="button" class="btn btn-ferias" id="abrirFerias">Curso de Férias</button>
         <a href="#sobre" class="btn btn-ghost">Conhecer a proposta</a>
       </div>
     </div>
@@ -1056,6 +1261,239 @@ document.querySelectorAll('.rv').forEach(el => io.observe(el));
   </svg>
   <span>Falar no WhatsApp</span>
 </a>
+
+<!-- ============ MODAL: CURSO DE FÉRIAS ============ -->
+<div class="overlay" id="overlay" role="dialog" aria-modal="true" aria-labelledby="tituloFerias" hidden>
+  <div class="modal" id="modal">
+
+    <button class="fechar" id="fecharFerias" type="button" aria-label="Fechar">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M18 6L6 18M6 6l12 12"/></svg>
+    </button>
+
+    <div class="m-topo">
+      <p class="m-marca">Instituto Alvia</p>
+      <h2 id="tituloFerias">Curso de Férias</h2>
+      <div class="m-chips">
+        <span class="chip chip-desc">10% de desconto</span>
+        <span class="chip chip-data">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 11h18"/></svg>
+          de 18/01 a 05/02
+        </span>
+      </div>
+    </div>
+
+    <div class="m-corpo">
+      <p class="m-frase">Diversão, descobertas <em>e novas aprendizagens!</em></p>
+      <p class="m-lead">
+        Uma programação especialmente planejada para
+        <strong>crianças neurodivergentes</strong>.
+      </p>
+
+      <div class="tiles">
+        <figure>
+          <img src="img/ferias-culinaria.jpg" alt="Criança sorrindo em atividade de culinária" loading="lazy" width="520" height="520">
+          <figcaption>Culinária</figcaption>
+        </figure>
+        <figure>
+          <img src="img/ferias-pintura.jpg" alt="Menino sorrindo mostrando seu desenho" loading="lazy" width="520" height="520">
+          <figcaption>Pintura e arte</figcaption>
+        </figure>
+        <figure>
+          <img src="img/ferias-brincadeiras.jpg" alt="Crianças brincando juntas" loading="lazy" width="520" height="520">
+          <figcaption>Brincadeiras</figcaption>
+        </figure>
+      </div>
+
+      <ul class="rapidos">
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Diárias e pacotes semanais</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Meio período ou integral</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Equipe especializada</li>
+      </ul>
+
+      <p class="convite">Venha viver essas experiências com a gente!</p>
+
+      <button class="btn-interesse" id="btnPrograma" type="button" aria-expanded="false" aria-controls="detalhes">
+        Conheça nossa programação
+      </button>
+
+      <div class="detalhes" id="detalhes">
+      <p class="rotulo">O que oferecemos</p>
+      <ul class="itens">
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg><span>Equipe multiprofissional e especializada</span></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg><span>Programação diferenciada e inclusiva</span></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg><span>Atividades lúdicas, recreativas, artísticas e de desenvolvimento</span></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg><span>Ambiente seguro, acolhedor e estruturado</span></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg><span>Respeito às necessidades de cada criança</span></li>
+      </ul>
+
+      <p class="rotulo">Modalidades</p>
+      <div class="grades">
+        <div class="grade">
+          <h3>Diárias</h3>
+          <ul>
+            <li><b>Integral com almoço</b><span>8h às 17h · 9 horas</span></li>
+            <li><b>Meio período sem almoço</b><span>8h às 12h · 4 horas</span></li>
+            <li><b>Meio período com almoço</b><span>8h às 13h · 5 horas</span></li>
+          </ul>
+        </div>
+        <div class="grade">
+          <h3>Pacotes semanais</h3>
+          <ul>
+            <li><b>Integral com almoço</b><span>Semana completa</span></li>
+            <li><b>Meio período sem almoço</b><span>Semana completa</span></li>
+            <li><b>Meio período com almoço</b><span>Semana completa</span></li>
+          </ul>
+        </div>
+      </div>
+
+      <p class="nota-valores">
+        Valores, disponibilidade e condições são informados no atendimento — deixe seu contato
+        que a gente retorna com tudo certinho.
+      </p>
+
+      </div><!-- /.detalhes -->
+
+      <button class="btn-ferias-ghost" id="btnInteresse" type="button">Tenho interesse</button>
+
+      <div class="form-wrap" id="formWrap">
+        <p class="form-intro">
+          Preencha seus dados que entramos em contato. Todos os campos são obrigatórios.
+        </p>
+        <form id="formFerias" novalidate>
+          <div class="campo" id="c-nome">
+            <label for="f-nome">Nome completo</label>
+            <input type="text" id="f-nome" name="nome" placeholder="Seu nome" autocomplete="name">
+            <span class="msg-erro" id="e-nome">Informe seu nome completo.</span>
+          </div>
+          <div class="campo" id="c-tel">
+            <label for="f-tel">Telefone / WhatsApp</label>
+            <input type="tel" id="f-tel" name="telefone" placeholder="(11) 90000-0000" autocomplete="tel" inputmode="tel">
+            <span class="msg-erro" id="e-tel">Informe um telefone com DDD.</span>
+          </div>
+          <div class="campo" id="c-email">
+            <label for="f-email">E-mail</label>
+            <input type="email" id="f-email" name="email" placeholder="voce@email.com" autocomplete="email" inputmode="email">
+            <span class="msg-erro" id="e-email">Informe um e-mail válido.</span>
+          </div>
+
+          <button class="btn-enviar" type="submit">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M.06 24l1.68-6.13A11.86 11.86 0 0 1 .16 11.9C.16 5.34 5.5 0 12.06 0a11.82 11.82 0 0 1 8.41 3.49 11.82 11.82 0 0 1 3.48 8.42c0 6.56-5.34 11.9-11.9 11.9a11.9 11.9 0 0 1-5.69-1.45L.06 24zM6.6 20.13l.36.22a9.86 9.86 0 0 0 5.03 1.38h.01c5.45 0 9.89-4.43 9.89-9.88a9.82 9.82 0 0 0-2.9-6.99 9.82 9.82 0 0 0-6.98-2.9c-5.46 0-9.9 4.43-9.9 9.88a9.85 9.85 0 0 0 1.51 5.26l.24.38-1 3.63 3.74-.98z"/></svg>
+            Enviar meu interesse
+          </button>
+          <p class="aviso-wa">Ao enviar, abrimos o WhatsApp do Instituto Alvia com seus dados preenchidos. É só tocar em enviar.</p>
+        </form>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<script>
+(function(){
+  var WHATS = "5511945341486";
+
+  var overlay   = document.getElementById('overlay');
+  var modal     = document.getElementById('modal');
+  var abrir     = document.getElementById('abrirFerias');
+  var btnPrg    = document.getElementById('btnPrograma');
+  var detalhes  = document.getElementById('detalhes');
+  var fechar    = document.getElementById('fecharFerias');
+  var btnInt    = document.getElementById('btnInteresse');
+  var formWrap  = document.getElementById('formWrap');
+  var form      = document.getElementById('formFerias');
+  var ultimoFoco = null;
+
+  function abrirModal(){
+    ultimoFoco = document.activeElement;
+    overlay.hidden = false;
+    void overlay.offsetWidth; // força reflow: a transição vale sem depender de rAF
+    overlay.classList.add('on');
+    document.body.classList.add('modal-aberto');
+    setTimeout(function(){ fechar.focus(); }, 60);
+  }
+
+  function fecharModal(){
+    overlay.classList.remove('on');
+    document.body.classList.remove('modal-aberto');
+    setTimeout(function(){ overlay.hidden = true; }, 300);
+    if (ultimoFoco && ultimoFoco.focus) ultimoFoco.focus();
+  }
+
+  abrir.addEventListener('click', abrirModal);
+  fechar.addEventListener('click', fecharModal);
+  overlay.addEventListener('mousedown', function(ev){ if (ev.target === overlay) fecharModal(); });
+  document.addEventListener('keydown', function(ev){
+    if (ev.key === 'Escape' && overlay.classList.contains('on')) fecharModal();
+  });
+
+  // prende o foco dentro do modal
+  modal.addEventListener('keydown', function(ev){
+    if (ev.key !== 'Tab') return;
+    var fs = modal.querySelectorAll('button, input, a[href]');
+    if (!fs.length) return;
+    var primeiro = fs[0], ultimo = fs[fs.length - 1];
+    if (ev.shiftKey && document.activeElement === primeiro){ ev.preventDefault(); ultimo.focus(); }
+    else if (!ev.shiftKey && document.activeElement === ultimo){ ev.preventDefault(); primeiro.focus(); }
+  });
+
+  btnPrg.addEventListener('click', function(){
+    var aberto = detalhes.classList.toggle('on');
+    btnPrg.setAttribute('aria-expanded', aberto ? 'true' : 'false');
+    btnPrg.textContent = aberto ? 'Ocultar programação' : 'Conheça nossa programação';
+    if (aberto) setTimeout(function(){ detalhes.scrollIntoView({block:'start', behavior:'smooth'}); }, 60);
+  });
+
+  btnInt.addEventListener('click', function(){
+    formWrap.classList.add('on');
+    btnInt.style.display = 'none';
+    setTimeout(function(){
+      document.getElementById('f-nome').focus();
+      modal.scrollTop = modal.scrollHeight;
+    }, 50);
+  });
+
+  // máscara leve de telefone
+  var tel = document.getElementById('f-tel');
+  tel.addEventListener('input', function(){
+    var d = tel.value.replace(/\D/g, '').slice(0, 11);
+    if (d.length > 6)      tel.value = '(' + d.slice(0,2) + ') ' + d.slice(2, d.length > 10 ? 7 : 6) + '-' + d.slice(d.length > 10 ? 7 : 6);
+    else if (d.length > 2) tel.value = '(' + d.slice(0,2) + ') ' + d.slice(2);
+    else if (d.length > 0) tel.value = '(' + d;
+    else                   tel.value = '';
+  });
+
+  function marca(id, ok){
+    document.getElementById(id).classList.toggle('erro', !ok);
+    return ok;
+  }
+
+  form.addEventListener('submit', function(ev){
+    ev.preventDefault();
+    var nome  = document.getElementById('f-nome').value.trim();
+    var fone  = tel.value.trim();
+    var email = document.getElementById('f-email').value.trim();
+    var digitos = fone.replace(/\D/g, '');
+
+    var okNome  = marca('c-nome',  nome.length >= 3 && nome.indexOf(' ') > 0);
+    var okFone  = marca('c-tel',   digitos.length >= 10);
+    var okEmail = marca('c-email', /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email));
+
+    if (!(okNome && okFone && okEmail)){
+      var primeiroErro = modal.querySelector('.campo.erro input');
+      if (primeiroErro) primeiroErro.focus();
+      return;
+    }
+
+    var texto =
+      'Olá! Tenho interesse no Curso de Férias do Instituto Alvia.\n\n' +
+      'Nome: ' + nome + '\n' +
+      'Telefone: ' + fone + '\n' +
+      'E-mail: ' + email;
+
+    window.open('https://wa.me/' + WHATS + '?text=' + encodeURIComponent(texto), '_blank', 'noopener');
+  });
+})();
+</script>
 
 </body>
 </html>

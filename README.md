@@ -8,7 +8,7 @@ escola particular especializada na escolarização de crianças neurodivergentes
 | Arquivo | O que é |
 |---|---|
 | `index.html` | Site onepage, no ar desde 22/12/2026. Arquivo único, CSS e JS embutidos, logo em base64. |
-| `em-breve.html` | Página de "em breve" que ocupou a raiz até a virada. Fora do ar e com `noindex`; guarda o modal do Curso de Férias. |
+| `em-breve.html` | Página de "em breve" que ocupou a raiz até a virada. Fora do ar e com `noindex`. O modal do Curso de Férias que nasceu nela vive hoje no `index.html`; se mexer num, veja o outro. |
 | `apresentacao.html` | Deck de 17 slides (scroll-snap, setas do teclado, dots laterais). |
 | `privacidade.html` | Política de privacidade (LGPD), revisada. |
 | `fonts/` | Hey Comic — fonte de destaque da identidade (`.woff2` e `.ttf`). |
