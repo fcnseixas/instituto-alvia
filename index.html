@@ -579,7 +579,7 @@ body.modal-aberto{overflow:hidden}
 .detalhes{display:none;margin-top:24px;padding-top:22px;border-top:1px solid var(--sand)}
 .detalhes.on{display:block}
 
-.m-lead{font-size:14.5px;line-height:1.6;color:var(--body-tx);margin:0 0 22px}
+.m-lead{font-size:14.5px;line-height:1.6;color:var(--body);margin:0 0 22px}
 .m-lead strong{color:var(--ink)}
 
 .rotulo{
@@ -600,10 +600,10 @@ body.modal-aberto{overflow:hidden}
 .grade ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:9px}
 .grade li{font-size:12.8px;line-height:1.35;color:var(--ink)}
 .grade li b{display:block;font-weight:600}
-.grade li span{color:var(--body-tx);font-size:11.8px}
+.grade li span{color:var(--body);font-size:11.8px}
 
 .nota-valores{
-  font-size:12px;color:var(--body-tx);background:var(--cream-2);
+  font-size:12px;color:var(--body);background:var(--cream-2);
   border:1px dashed var(--sand);border-radius:11px;padding:11px 14px;margin:0 0 22px;
 }
 
@@ -621,7 +621,7 @@ body.modal-aberto{overflow:hidden}
 /* formulário */
 .form-wrap{display:none;margin-top:4px}
 .form-wrap.on{display:block}
-.form-intro{font-size:13px;color:var(--body-tx);margin:0 0 16px;line-height:1.5}
+.form-intro{font-size:13px;color:var(--body);margin:0 0 16px;line-height:1.5}
 .campo{margin-bottom:14px}
 .campo label{display:block;font-size:12.5px;font-weight:600;color:var(--navy-deep);margin-bottom:6px}
 .campo input{
@@ -647,7 +647,41 @@ body.modal-aberto{overflow:hidden}
 .btn-enviar:hover{transform:translateY(-2px);box-shadow:0 18px 38px rgba(31,168,85,.38)}
 .btn-enviar:focus-visible{outline:3px solid var(--navy);outline-offset:2px}
 .btn-enviar svg{width:19px;height:19px}
-.aviso-wa{font-size:11.5px;color:var(--body-tx);text-align:center;margin:11px 0 0;line-height:1.45}
+.aviso-wa{font-size:11.5px;color:var(--body);text-align:center;margin:11px 0 0;line-height:1.45}
+
+/* ---- Telas largas: duas colunas, para o modal caber inteiro sem rolagem ---- */
+@media(min-width:900px) and (min-height:600px){
+  .modal{
+    max-width:950px;max-height:90svh;overflow:hidden;
+    display:grid;grid-template-columns:372px 1fr;grid-template-rows:minmax(0,1fr);
+    align-items:stretch;
+  }
+  /* a foto vira painel lateral, com o título apoiado embaixo */
+  .m-topo{
+    border-radius:22px 0 0 22px;height:100%;padding:30px 26px;
+    display:flex;flex-direction:column;justify-content:flex-end;
+    background:
+      linear-gradient(180deg,rgba(22,48,63,.14) 0%,rgba(22,48,63,.56) 46%,rgba(27,58,80,.95) 100%),
+      url("img/ferias-banner.jpg") center 36%/cover no-repeat;
+  }
+  .m-topo h2{font-size:42px}
+  .m-chips{flex-direction:column;align-items:flex-start;gap:8px}
+
+  /* quem rola, se precisar, é o conteúdo — não o modal inteiro */
+  .m-corpo{overflow-y:auto;min-height:0;padding:30px 34px 32px}
+
+  /* mosaico mais baixo: as fotos viram uma faixa */
+  .tiles{gap:9px;margin:18px 0 16px}
+  .tiles figure{aspect-ratio:4/3}
+  .tiles figcaption{padding:14px 6px 7px;font-size:11px}
+
+  .m-frase{font-size:30px}
+  .m-lead{margin-bottom:0}
+  .rapidos{margin-bottom:18px}
+  .convite{font-size:21px;margin-bottom:14px}
+  /* o X sai de cima do conteúdo e vai para o canto da foto */
+  .fechar{top:16px;left:16px;right:auto;background:rgba(255,255,255,.94)}
+}
 
 @media(max-width:520px){
   .grades{grid-template-columns:1fr;gap:12px}
